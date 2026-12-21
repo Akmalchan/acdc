@@ -51,6 +51,40 @@
 
 ---
 
+## Why AC/DC is different
+
+| | Paper runbook | DCIM / BMS alarms | Ask one LLM | **AC/DC** |
+|---|:---:|:---:|:---:|:---:|
+| Tells you *what to do*, not just that it's hot | ✅ | ❌ | ✅ | ✅ |
+| Adapts to *this* failure, *this* layout, *this* weather | ❌ | ❌ | ✅ | ✅ |
+| Every plan tested in physics before anyone acts | ❌ | ❌ | ❌ | ✅ |
+| Many independent plans, best survivor wins | ❌ | ❌ | ❌ | ✅ (16) |
+| Shows the next 30 minutes before you commit | ❌ | ❌ | ❌ | ✅ |
+| Human approval gate, no autopilot | ✅ | ✅ | ❌ | ✅ |
+| Measured on held-out incidents | ❌ | ❌ | ❌ | ✅ (150) |
+
+## Key innovations
+
+1. **Race, don't trust.** 4 open models × 4 operator strategies generate 16 independent rescue plans in parallel on Fireworks. No single model is a point of failure — 22% of lanes can fail and a safe winner still emerges.
+2. **Physics is the referee.** Every plan is fast-forwarded 30 minutes in a voxel thermal + airflow solver and scored on racks tripped, ASHRAE exceedance, GPU-minutes lost and energy. The LLM proposes; physics decides.
+3. **Speed is the safety feature.** First physics-safe plan in 2.2 s (mean) — inside the minutes-long window before AI racks hit thermal shutdown.
+4. **Closed action whitelist.** Models can only emit 8 typed, schema-validated, equipment-checked actions. No free-form commands ever reach the hall.
+5. **Human in the loop by design.** The winner waits for one-click operator approval; nothing is applied automatically.
+6. **Measured, not claimed.** Frozen held-out benchmark (SHA-pinned), paired bootstrap CIs, McNemar tests, raw per-lane JSON with provider token counts — and a published list of where we lose.
+
+## For judges: verify every claim in 60 seconds
+
+| Claim | Where to check |
+|---|---|
+| 16 lanes = 4 models × 4 strategies | [`packages/agent/src/race.ts`](packages/agent/src/race.ts), [`models.ts`](packages/agent/src/models.ts) |
+| 30-minute physics fast-forward | [`packages/sim/src`](packages/sim/src) (`fastForward`) |
+| −45% GPU-minutes vs playbook, 4,031 vs 7,373 | [`bench/REPORT.md`](bench/REPORT.md), raw: [`bench/results/`](bench/results) |
+| Held-out set is frozen | [`bench/FROZEN.txt`](bench/FROZEN.txt) hash vs scenario files |
+| Human approval gate | `apps/web/src/App.tsx` (only `approve` call), `live.worker.ts` |
+| Solver speed, worst cases, fuzz | [`bench/STRESS.md`](bench/STRESS.md) — `npm run stress` |
+| 74 tests passing | `npx vitest run` |
+| Solver limitations, self-review | [`packages/sim/REVIEW.md`](packages/sim/REVIEW.md) |
+
 ## The problem
 
 Cooling is the single point of failure of the AI era. These are real incidents:
