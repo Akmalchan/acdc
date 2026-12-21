@@ -1,0 +1,1438 @@
+{
+  "id": "legacy-air-hall",
+  "title": "Legacy air hall",
+  "subtitle": "Raised-floor cold-aisle H100 room, chiller trip at 42 °C",
+  "layout": {
+    "name": "Legacy air-cooled hall · Dallas (assumed)",
+    "room": {
+      "width": 26,
+      "height": 4.5,
+      "depth": 22
+    },
+    "cellSize": 0.5,
+    "ambientC": 22,
+    "outdoorTempC": 42.3,
+    "racks": [
+      {
+        "id": "R1-01",
+        "pos": [
+          9.2,
+          0,
+          6.2
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "critical"
+      },
+      {
+        "id": "R1-02",
+        "pos": [
+          10.2,
+          0,
+          6.2
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R1-03",
+        "pos": [
+          11.2,
+          0,
+          6.2
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R1-04",
+        "pos": [
+          12.2,
+          0,
+          6.2
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "batch"
+      },
+      {
+        "id": "R1-05",
+        "pos": [
+          13.2,
+          0,
+          6.2
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R1-06",
+        "pos": [
+          14.2,
+          0,
+          6.2
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "critical"
+      },
+      {
+        "id": "R1-07",
+        "pos": [
+          15.2,
+          0,
+          6.2
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "batch"
+      },
+      {
+        "id": "R1-08",
+        "pos": [
+          16.2,
+          0,
+          6.2
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R2-01",
+        "pos": [
+          9.2,
+          0,
+          8.6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "critical"
+      },
+      {
+        "id": "R2-02",
+        "pos": [
+          10.2,
+          0,
+          8.6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R2-03",
+        "pos": [
+          11.2,
+          0,
+          8.6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R2-04",
+        "pos": [
+          12.2,
+          0,
+          8.6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "batch"
+      },
+      {
+        "id": "R2-05",
+        "pos": [
+          13.2,
+          0,
+          8.6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R2-06",
+        "pos": [
+          14.2,
+          0,
+          8.6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "critical"
+      },
+      {
+        "id": "R2-07",
+        "pos": [
+          15.2,
+          0,
+          8.6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "batch"
+      },
+      {
+        "id": "R2-08",
+        "pos": [
+          16.2,
+          0,
+          8.6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R3-01",
+        "pos": [
+          9.2,
+          0,
+          9.8
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "critical"
+      },
+      {
+        "id": "R3-02",
+        "pos": [
+          10.2,
+          0,
+          9.8
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R3-03",
+        "pos": [
+          11.2,
+          0,
+          9.8
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R3-04",
+        "pos": [
+          12.2,
+          0,
+          9.8
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "batch"
+      },
+      {
+        "id": "R3-05",
+        "pos": [
+          13.2,
+          0,
+          9.8
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R3-06",
+        "pos": [
+          14.2,
+          0,
+          9.8
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "critical"
+      },
+      {
+        "id": "R3-07",
+        "pos": [
+          15.2,
+          0,
+          9.8
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "batch"
+      },
+      {
+        "id": "R3-08",
+        "pos": [
+          16.2,
+          0,
+          9.8
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R4-01",
+        "pos": [
+          9.2,
+          0,
+          12.200000000000001
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "critical"
+      },
+      {
+        "id": "R4-02",
+        "pos": [
+          10.2,
+          0,
+          12.200000000000001
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R4-03",
+        "pos": [
+          11.2,
+          0,
+          12.200000000000001
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R4-04",
+        "pos": [
+          12.2,
+          0,
+          12.200000000000001
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "batch"
+      },
+      {
+        "id": "R4-05",
+        "pos": [
+          13.2,
+          0,
+          12.200000000000001
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R4-06",
+        "pos": [
+          14.2,
+          0,
+          12.200000000000001
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "critical"
+      },
+      {
+        "id": "R4-07",
+        "pos": [
+          15.2,
+          0,
+          12.200000000000001
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "batch"
+      },
+      {
+        "id": "R4-08",
+        "pos": [
+          16.2,
+          0,
+          12.200000000000001
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R5-01",
+        "pos": [
+          9.2,
+          0,
+          13.399999999999999
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "critical"
+      },
+      {
+        "id": "R5-02",
+        "pos": [
+          10.2,
+          0,
+          13.399999999999999
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R5-03",
+        "pos": [
+          11.2,
+          0,
+          13.399999999999999
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R5-04",
+        "pos": [
+          12.2,
+          0,
+          13.399999999999999
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "batch"
+      },
+      {
+        "id": "R5-05",
+        "pos": [
+          13.2,
+          0,
+          13.399999999999999
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R5-06",
+        "pos": [
+          14.2,
+          0,
+          13.399999999999999
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "critical"
+      },
+      {
+        "id": "R5-07",
+        "pos": [
+          15.2,
+          0,
+          13.399999999999999
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "batch"
+      },
+      {
+        "id": "R5-08",
+        "pos": [
+          16.2,
+          0,
+          13.399999999999999
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R6-01",
+        "pos": [
+          9.2,
+          0,
+          15.799999999999999
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "critical"
+      },
+      {
+        "id": "R6-02",
+        "pos": [
+          10.2,
+          0,
+          15.799999999999999
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R6-03",
+        "pos": [
+          11.2,
+          0,
+          15.799999999999999
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R6-04",
+        "pos": [
+          12.2,
+          0,
+          15.799999999999999
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "batch"
+      },
+      {
+        "id": "R6-05",
+        "pos": [
+          13.2,
+          0,
+          15.799999999999999
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R6-06",
+        "pos": [
+          14.2,
+          0,
+          15.799999999999999
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "critical"
+      },
+      {
+        "id": "R6-07",
+        "pos": [
+          15.2,
+          0,
+          15.799999999999999
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "batch"
+      },
+      {
+        "id": "R6-08",
+        "pos": [
+          16.2,
+          0,
+          15.799999999999999
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.5,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      }
+    ],
+    "airUnits": [
+      {
+        "id": "CRAH-01",
+        "pos": [
+          3,
+          0,
+          1.2
+        ],
+        "size": [
+          1.6,
+          2.8,
+          1.1
+        ],
+        "facing": "+z",
+        "airflow": 10,
+        "capacityKw": 300,
+        "supplySetpointC": 16
+      },
+      {
+        "id": "CRAH-02",
+        "pos": [
+          3,
+          0,
+          19.7
+        ],
+        "size": [
+          1.6,
+          2.8,
+          1.1
+        ],
+        "facing": "-z",
+        "airflow": 10,
+        "capacityKw": 300,
+        "supplySetpointC": 16
+      },
+      {
+        "id": "CRAH-03",
+        "pos": [
+          9.36,
+          0,
+          1.2
+        ],
+        "size": [
+          1.6,
+          2.8,
+          1.1
+        ],
+        "facing": "+z",
+        "airflow": 10,
+        "capacityKw": 300,
+        "supplySetpointC": 16
+      },
+      {
+        "id": "CRAH-04",
+        "pos": [
+          9.36,
+          0,
+          19.7
+        ],
+        "size": [
+          1.6,
+          2.8,
+          1.1
+        ],
+        "facing": "-z",
+        "airflow": 10,
+        "capacityKw": 300,
+        "supplySetpointC": 16
+      },
+      {
+        "id": "CRAH-05",
+        "pos": [
+          16.64,
+          0,
+          1.2
+        ],
+        "size": [
+          1.6,
+          2.8,
+          1.1
+        ],
+        "facing": "+z",
+        "airflow": 10,
+        "capacityKw": 300,
+        "supplySetpointC": 16
+      },
+      {
+        "id": "CRAH-06",
+        "pos": [
+          16.64,
+          0,
+          19.7
+        ],
+        "size": [
+          1.6,
+          2.8,
+          1.1
+        ],
+        "facing": "-z",
+        "airflow": 10,
+        "capacityKw": 300,
+        "supplySetpointC": 16
+      },
+      {
+        "id": "CRAH-07",
+        "pos": [
+          21.4,
+          0,
+          1.2
+        ],
+        "size": [
+          1.6,
+          2.8,
+          1.1
+        ],
+        "facing": "+z",
+        "airflow": 10,
+        "capacityKw": 300,
+        "supplySetpointC": 16
+      },
+      {
+        "id": "CRAH-08",
+        "pos": [
+          21.4,
+          0,
+          19.7
+        ],
+        "size": [
+          1.6,
+          2.8,
+          1.1
+        ],
+        "facing": "-z",
+        "airflow": 10,
+        "capacityKw": 300,
+        "supplySetpointC": 16
+      }
+    ],
+    "vents": [
+      {
+        "id": "TILE-1-1",
+        "kind": "supply",
+        "pos": [
+          9.2,
+          0,
+          7.82
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.6
+        ],
+        "airflow": 0.35
+      },
+      {
+        "id": "TILE-1-3",
+        "kind": "supply",
+        "pos": [
+          11.2,
+          0,
+          7.82
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.6
+        ],
+        "airflow": 0.35
+      },
+      {
+        "id": "TILE-1-5",
+        "kind": "supply",
+        "pos": [
+          13.2,
+          0,
+          7.82
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.6
+        ],
+        "airflow": 0.35
+      },
+      {
+        "id": "TILE-1-7",
+        "kind": "supply",
+        "pos": [
+          15.2,
+          0,
+          7.82
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.6
+        ],
+        "airflow": 0.35
+      },
+      {
+        "id": "TILE-3-1",
+        "kind": "supply",
+        "pos": [
+          9.2,
+          0,
+          11.42
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.6
+        ],
+        "airflow": 0.35
+      },
+      {
+        "id": "TILE-3-3",
+        "kind": "supply",
+        "pos": [
+          11.2,
+          0,
+          11.42
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.6
+        ],
+        "airflow": 0.35
+      },
+      {
+        "id": "TILE-3-5",
+        "kind": "supply",
+        "pos": [
+          13.2,
+          0,
+          11.42
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.6
+        ],
+        "airflow": 0.35
+      },
+      {
+        "id": "TILE-3-7",
+        "kind": "supply",
+        "pos": [
+          15.2,
+          0,
+          11.42
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.6
+        ],
+        "airflow": 0.35
+      },
+      {
+        "id": "TILE-5-1",
+        "kind": "supply",
+        "pos": [
+          9.2,
+          0,
+          15.019999999999998
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.6
+        ],
+        "airflow": 0.35
+      },
+      {
+        "id": "TILE-5-3",
+        "kind": "supply",
+        "pos": [
+          11.2,
+          0,
+          15.019999999999998
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.6
+        ],
+        "airflow": 0.35
+      },
+      {
+        "id": "TILE-5-5",
+        "kind": "supply",
+        "pos": [
+          13.2,
+          0,
+          15.019999999999998
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.6
+        ],
+        "airflow": 0.35
+      },
+      {
+        "id": "TILE-5-7",
+        "kind": "supply",
+        "pos": [
+          15.2,
+          0,
+          15.019999999999998
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.6
+        ],
+        "airflow": 0.35
+      }
+    ],
+    "containment": [],
+    "cduLoops": [],
+    "chillers": [
+      {
+        "id": "CH-01",
+        "capacityKw": 1600,
+        "status": "running"
+      },
+      {
+        "id": "CH-02",
+        "capacityKw": 1600,
+        "status": "standby"
+      }
+    ],
+    "economizer": {
+      "enabled": false,
+      "thresholdC": 10
+    }
+  },
+  "incident": {
+    "kind": "chiller_failures",
+    "label": "Running chiller trips at peak afternoon heat; standby is not started",
+    "failedChillerIds": [
+      "CH-01"
+    ],
+    "startedChillerIds": [],
+    "horizonMinutes": 30
+  },
+  "timeline": [
+    {
+      "time": "t = 0 (assumed drill)",
+      "event": "The running chiller trips at 16:00 local (42.3 °C); the standby chiller does not auto-start.",
+      "source": 2
+    },
+    {
+      "time": "t = 0..30 min (assumed drill)",
+      "event": "The 48-rack raised-floor room (960 kW IT at 50 % utilization) loses all chilled-water cooling and overheats.",
+      "source": 2
+    }
+  ],
+  "weather": {
+    "place": "Dallas, Texas, USA (grid point 32.79 N, 96.82 W)",
+    "latitude": 32.7767,
+    "longitude": -96.797,
+    "date": "2023-08-17",
+    "timezone": "America/Chicago",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.7767&longitude=-96.797&start_date=2023-08-17&end_date=2023-08-17&hourly=temperature_2m&timezone=auto",
+    "hourlyC": [
+      27.3,
+      26.4,
+      26,
+      25.7,
+      25.4,
+      25.1,
+      24.1,
+      25.1,
+      28.1,
+      31.7,
+      35,
+      37.6,
+      39.4,
+      40.8,
+      41.8,
+      42.2,
+      42.3,
+      42.2,
+      40.9,
+      38.6,
+      36.8,
+      35.5,
+      34.8,
+      34.1
+    ],
+    "selectedHour": 16,
+    "selectedNote": "16:00 local (42.3 °C), the archive peak for the day, is used as the design outdoor temperature for this assumed heat-stress drill."
+  },
+  "assumed": [
+    "This is an assumed legacy-room drill, not a real incident.",
+    "All layout values (48 H100-class air-cooled racks, raised floor, cold aisles without containment, 8 CRAHs, two 1,600 kW chillers) are assumptions.",
+    "Hardware preset values (H100-class, 40 kW rack, air-cooled) follow packages/sim/src/constants.ts, sourced there to the NVIDIA DGX H100 datasheet."
+  ],
+  "sources": [
+    {
+      "title": "Open-Meteo historical weather archive (ERA5) — Dallas, TX, 2023-08-17",
+      "publisher": "Open-Meteo",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.7767&longitude=-96.797&start_date=2023-08-17&end_date=2023-08-17&hourly=temperature_2m&timezone=auto"
+    },
+    {
+      "title": "Open-Meteo archive API query used for the hourly temperatures in this file",
+      "publisher": "Open-Meteo",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.7767&longitude=-96.797&start_date=2023-08-17&end_date=2023-08-17&hourly=temperature_2m&timezone=auto"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@acdc/bench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AC/DC benchmark: scenario generator, runner, results JSON, generated report (Step 5).",
+  "scripts": {
+    "test": "vitest run",
+    "generate": "tsx src/generate.ts",
+    "run:mock": "tsx src/run.ts --mock",
+    "run:live": "tsx src/run.ts --live",
+    "report": "tsx src/report.ts",
+    "recompute": "tsx src/recompute.ts",
+    "stress": "tsx src/stress.ts"
+  },
+  "dependencies": {
+    "@acdc/agent": "*",
+    "@acdc/sim": "*"
+  }
+}

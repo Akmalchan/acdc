@@ -1,0 +1,24 @@
+{
+  "incident": "CME Chicago reconstruction: chiller plant failure during a cooling emergency; facility layout is assumed.",
+  "layout": {
+    "name": "CME Chicago 2025 — assumed four-rack demonstration hall",
+    "room": { "width": 8, "height": 4, "depth": 10 },
+    "cellSize": 0.5,
+    "ambientC": 29,
+    "outdoorTempC": 31,
+    "racks": [
+      { "id": "C1", "pos": [1.2, 0, 4.8], "facing": "+z", "kw": 40, "gpus": 32, "priority": "critical" },
+      { "id": "C2", "pos": [2.4, 0, 4.8], "facing": "+z", "kw": 40, "gpus": 32, "priority": "critical" },
+      { "id": "C3", "pos": [3.6, 0, 4.8], "facing": "+z", "kw": 40, "gpus": 32, "priority": "training" },
+      { "id": "C4", "pos": [4.8, 0, 4.8], "facing": "+z", "kw": 40, "gpus": 32, "priority": "batch" }
+    ],
+    "airUnits": [
+      { "id": "CRAH-1", "pos": [1.0, 0, 7.5], "size": [2.0, 2.0, 1.0], "facing": "-z", "airflow": 4, "capacityKw": 120, "fanPercent": 0, "supplySetpointC": 18 },
+      { "id": "CRAH-2", "pos": [4.0, 0, 7.5], "size": [2.0, 2.0, 1.0], "facing": "-z", "airflow": 4, "capacityKw": 120, "fanPercent": 0, "supplySetpointC": 18 }
+    ],
+    "chillers": [
+      { "id": "CHI1-CHILLER-1", "capacityKw": 500, "status": "failed" },
+      { "id": "CHI1-CHILLER-2", "capacityKw": 500, "status": "standby" }
+    ]
+  }
+}

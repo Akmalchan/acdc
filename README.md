@@ -1,0 +1,194 @@
+<div align="center">
+
+<img src="docs/media/banner.svg" alt="AC/DC — AC for your DC" width="100%">
+
+<br>
+
+![Fireworks AI](https://img.shields.io/badge/Fireworks_AI-open_models-ff6b2c?style=for-the-badge)
+![16 models racing](https://img.shields.io/badge/16_plans-racing_in_parallel-5fd4ff?style=for-the-badge)
+![Physics verified](https://img.shields.io/badge/every_plan-physics--verified-7ff0e0?style=for-the-badge)
+<br>
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![React Three Fiber](https://img.shields.io/badge/React_Three_Fiber-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
+![WebGL2](https://img.shields.io/badge/WebGL2-990000?style=for-the-badge&logo=webgl&logoColor=white)
+![Human in the loop](https://img.shields.io/badge/human-in_the_loop-28c840?style=for-the-badge)
+
+### **When a data center's cooling fails, you have minutes. AC/DC finds a physics-verified rescue plan in 2.2 seconds on average — before anyone touches a fan.**
+
+</div>
+
+> **TL;DR for reviewers**
+> - **What:** a live 3D thermal digital twin of an AI data hall. When a chiller trips, 4 open models on **Fireworks** × 4 operator strategies race **16 rescue plans in parallel**, a physics solver fast-forwards every plan 30 minutes, and a human approves the safest one.
+> - **Why:** AI racks now draw ~130–140 kW. When cooling dies, inlets cross ASHRAE limits in minutes, and real outages have halted a global futures exchange.
+> - **Result:** on **150 frozen held-out failure scenarios**, a live run on Fireworks lost **45% fewer GPU-minutes than an expert playbook** and **49% fewer than a single frontier model**. First physics-safe plan in **2.2 s** (mean); full 16-lane race **19.7 s** (median).
+
+<div align="center">
+
+<img src="docs/media/acdc-demo.gif" alt="AC/DC demo: chiller trips, the hall turns red, 16 plans race, the operator approves the winner, the hall cools" width="900">
+
+<sub>Chiller trips → the hall heats up → 16 plans race and are physics-checked → operator approves → the room cools.</sub>
+
+</div>
+
+<table>
+<tr>
+<td width="50%"><img src="docs/media/race-framed.jpg" alt="16-plan race on the 3D twin during a chiller failure"><br><sub><b>The race.</b> Chiller CH-01 trips; 16 lanes stream in and get physics-checked live.</sub></td>
+<td width="50%"><img src="docs/media/winner-framed.jpg" alt="Physics-verified winning plan waiting for operator approval"><br><sub><b>The winner.</b> The safest survivor, ready for one-click human approval.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/media/proof-framed.jpg" alt="Proof screen with held-out benchmark results"><br><sub><b>Proof.</b> Measured, not claimed: 150 held-out incidents, live run.</sub></td>
+<td width="50%"><img src="docs/media/builder-framed.jpg" alt="Floor builder for designing your own data hall"><br><sub><b>Build your floor.</b> Rows, racks, GPU types, containment, CRAHs, CDUs, chillers.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/media/dashboard-3d-framed.jpg" alt="3D thermal twin with GPU particle airflow"><br><sub><b>3D twin.</b> 72 racks, 36,864 GPU airflow particles, live solver.</sub></td>
+<td width="50%"><img src="docs/media/floorplan-framed.jpg" alt="Top-down floor plan heat map"><br><sub><b>Floor plan.</b> Top-down heat map of the same live solver.</sub></td>
+</tr>
+</table>
+
+<div align="center"><img src="docs/media/landing-framed.jpg" alt="AC/DC landing page" width="80%"></div>
+
+---
+
+## The problem
+
+Cooling is the single point of failure of the AI era. These are real incidents:
+
+| Date | What happened |
+|---|---|
+| **Nov 27, 2025** | CyrusOne CHI1 (Aurora, IL): chiller plant failure, hall over 100 °F — **CME Group futures trading halted for 10+ hours** |
+| **Jul 19, 2022** | Google Cloud `europe-west2-a` (London): cooling failures during a 38–40 °C heatwave |
+| **Aug 30, 2023** | Azure Australia East (Sydney): a voltage sag tripped the chillers; standby failed to recover |
+
+AI racks went from ~10 kW to **~130–140 kW** (GB300 NVL72-class). When cooling dies, inlet temperatures blow past ASHRAE limits in minutes. Operators are left guessing between dozens of knobs — fan speeds, setpoints, backup chillers, economizers, coolant flow, power caps, workload migration, load shedding — under time pressure. Guess wrong and you trip the very racks you were trying to save.
+
+**AC/DC replaces guessing with a race and a proof.** The AI never touches hardware: **AI proposes, physics disposes, a human decides.**
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Sensors + 3D thermal twin<br/>live voxel solver] --> B{Incident detected<br/>chiller trip, CRAH loss,<br/>heatwave, power sag}
+    B --> C[16 parallel Fireworks calls<br/>4 open models x 4 strategies]
+    C --> D[Physics fast-forward<br/>every plan, 30 min ahead]
+    D --> E[Rank by score<br/>racks tripped, GPU-min lost, kWh]
+    E -->|no safe plan| F[Repair round<br/>best 4 + their violations]
+    F --> D
+    E --> G[Human approves]
+    G --> H[Plan applied to the twin<br/>room cools]
+```
+
+1. **Detect.** The twin runs a live thermal solver of the hall. An incident (chiller failure, CRAH fan loss, heatwave, power sag) is injected.
+2. **Race.** 16 lanes = 4 Fireworks models × 4 operator strategies (safety-first, workload migrator, energy saver, aggressive throttler). Each returns a structured plan using `start_backup`, `set_fan`, `set_supply`, `economizer`, `coolant_flow`, `power_cap`, `migrate_jobs`, `shed`. Lanes stream to the UI over SSE as they finish — the first safe plan surfaces while slower lanes are still running.
+3. **Verify.** Every plan is fast-forwarded 30 minutes in the solver (~0.2 s each). If no plan is safe, the 4 best go back to the models with their violations for one repair round.
+4. **Approve.** The lowest-score plan wins. Nothing is applied until a human clicks **Approve & apply plan**.
+
+**Score (lower is better):** `1000 × racks tripped + 100 × racks over allowable + GPU-minutes lost + 0.1 × kWh`.
+
+## Results — measured, not asserted
+
+**Live run on Fireworks, 150 frozen held-out failure scenarios** (SHA-256 `7745e497…5425712` in [`bench/FROZEN.txt`](bench/FROZEN.txt)), 30-minute horizon each. Full report: [`bench/REPORT.md`](bench/REPORT.md) · raw data: [`bench/results/2026-12-21T01-59-57-457Z-live.json`](bench/results/2026-12-21T01-59-57-457Z-live.json).
+
+| Arm | Racks tripped (total) | GPU-minutes lost / incident (mean, 95% CI) | Safe rate | Time to first safe plan (mean) |
+|---|---:|---:|---:|---:|
+| B0 · do nothing | 815 | 10,042 [9,018 – 11,099] | 18.7% | — |
+| B1 · paper playbook (fixed expert runbook) | 600 | 7,373 [6,610 – 8,178] | 29.3% | 0.15 s |
+| B2 · one big model (Kimi K3.1 Pro), one plan | 587 | 7,890 [7,101 – 8,721] | 28.7% | 3.5 s |
+| **B3 · AC/DC race** | **497** | **4,031 [3,102 – 5,009]** | **29.3%** | **2.2 s** |
+
+- **−45% GPU-minutes lost vs the expert playbook** (paired difference −3,342, 95% CI −3,989 to −2,767).
+- **−49% vs a single frontier model** (−3,860, 95% CI −4,584 to −3,205) — the race beats the best single model, not just doing nothing.
+- **17% fewer tripped racks than the playbook** (497 vs 600); 39% fewer than doing nothing (497 vs 815).
+- **vs doing nothing:** +10.7 pp safe rate, exact McNemar **p = 3.05 × 10⁻⁵** (16 / 0 discordant pairs).
+- **Speed:** first physics-safe plan in **2.2 s** (mean, live run); the full 16-lane race completes in **19.7 s** (median).
+
+## Stress tests
+
+Results below are from `npm run stress`.
+
+> TODO: stress-test numbers go here.
+
+## Under the hood
+
+### The solver (`packages/sim`)
+
+- **Voxel grid** at **0.5 m** resolution over the whole hall.
+- **Airflow:** potential flow — Laplace's equation ∇²φ = 0 solved by **successive over-relaxation (SOR)** with CRAH supplies, perforated tiles, rack intakes/exhausts and return grilles as boundary conditions; velocity **u = −∇φ**.
+- **Heat:** **semi-Lagrangian advection** + diffusion of temperature; racks are heat sources, CRAHs are sinks with capacity and supply setpoints.
+- **Liquid cooling:** lumped coolant loop per CDU and a chiller plant, so GB300-class liquid racks behave differently from air-cooled H100 rows.
+- **Limits:** **ASHRAE** recommended 18–27 °C, allowable 32 °C. Racks throttle, then **trip at 42 °C inlet or 50 °C coolant**.
+- **Tested physics:** the test suite asserts energy conservation within 1% and mixing within 5% ([`packages/sim/src/solver.test.ts`](packages/sim/src/solver.test.ts)), plus tests for every action and every real-incident file (`npm test`). Known limitations: [`packages/sim/REVIEW.md`](packages/sim/REVIEW.md).
+- **Model class:** screening-level fast fluid dynamics, the same class as Han, Tian, VanGilder, Zuo & Faulkner, *Energy and Buildings* 2020 ([10.1016/j.enbuild.2020.110599](https://doi.org/10.1016/j.enbuild.2020.110599)).
+
+### The twin (`apps/web`)
+
+- **React + three.js / React Three Fiber on WebGL2**: a procedurally built hall — 72 racks (2 rows liquid-cooled GB300 NVL72-class, 4 rows air-cooled H100), cold-aisle containment, perforated tiles, 8 perimeter CRAH units with spinning fans, CDUs and a chiller yard.
+- **Airflow you can see:** **36,864 GPU particles** advected through the solver's velocity field (RK2), colored by local temperature — plus **RK4 streamlines**, a 1.2 m temperature slice and a 32 °C hot-air iso-surface.
+- **Solver in a Web Worker**, so the 3D view stays smooth while physics runs.
+- **Replay real incidents:** CME Chicago 2025, Google London 2022, Azure Sydney 2023, plus a SuperPOD heatwave drill and a legacy air hall — real dates, real archived weather (Open-Meteo ERA5), cited sources in [`scenarios/real`](scenarios/real).
+- **Floor builder:** rows, racks, GPU type per row (H100 / B200 / GB300), spacing in cm, containment, air units, tiles, CDUs, chillers, city + date for live weather. Save/load JSON.
+- **Proof screen:** benchmark charts and a ghost replay — the same incident side by side, without vs with AC/DC.
+
+### The race (`packages/agent`, `apps/server`)
+
+- **SSE race server** (Express): `/api/race` streams every lane, verification and repair round to the dashboard as it happens; `/api/weather` feeds live conditions.
+- **Fireworks Nexus Pass:** the race runs on a Fireworks Nexus Pass via Nexus model aliases (verified with live structured-output calls) — 16 concurrent structured-plan requests per incident.
+- **Failure-tolerant by design:** any surviving safe plan wins, so a lane that is rate-limited, truncated or rejected by the schema check never blocks the operator.
+
+## Vision / Roadmap
+
+AC/DC is the first piece of something bigger: **an autonomous safety layer for every AI data center on Earth.** Compute is becoming the world's most important infrastructure, and cooling is its weakest link. Here is where we're going next:
+
+- **Live BMS / DCIM integrations.** Next, AC/DC will read real telemetry from Schneider Electric EcoStruxure, Vertiv and Nlyte, so the twin mirrors a real hall second by second instead of a modeled one.
+- **Closed-loop autonomous mode, with guardrails.** We're building toward an opt-in mode where pre-approved, physics-verified plan classes can execute within operator-set limits — with the human always able to veto, and every action logged.
+- **Fleet-wide twins.** Coming: one control plane across hundreds of halls and regions, so a heatwave forecast in one city triggers pre-emptive plans everywhere it will hit.
+- **GPU scheduler integrations.** `migrate_jobs` and `power_cap` will talk directly to Slurm, Kubernetes and Run:ai, so thermal plans and workload placement become one decision.
+- **Liquid-cooling CDU control.** Direct coolant-flow and supply-temperature control for the 100+ kW liquid-cooled racks that are taking over AI halls.
+- **Digital-twin-as-a-service for colos.** Colocation providers will be able to spin up a verified twin for every tenant cage and offer cooling-failure protection as a product.
+- **Insurance and SLA risk scoring.** Every hall will get a continuous, physics-backed risk score — what it would lose in GPU-minutes if its worst chiller failed right now — for operators, insurers and customers.
+
+The goal: **no AI cluster ever goes dark because of heat again.**
+
+## Built with Fireworks
+
+- At runtime, **every rescue plan comes from open models served by Fireworks** ([`packages/agent/src/models.ts`](packages/agent/src/models.ts)): `glm-latest` (GLM Latest), `kimi-k3p1-pro-ultrafast` (Kimi K3.1 Pro Ultra-fast, Preview), `glm-fast-latest` (GLM Fast Latest) and `minimax-m4` (MiniMax M4). **Ultra-fast inference is the product** — 16 parallel open-model lanes are what let a physics-safe plan surface in 2.2 s on average.
+- The race runs on a **Fireworks Nexus Pass via Nexus model aliases**, and the project was built with Claude Code on Fireworks Nexus.
+- Runtime calls use the Nexus Pass API key, which Fireworks staff confirmed is allowed during the buildathon. The key is loaded into memory by a helper and never written to disk or git.
+- Per the buildathon rules on closed models: parts of the final integration and UI work were done with Anthropic Claude after the Nexus session cap was reached (allowed by organizers, disclosed here). The app's runtime AI is open models on Fireworks only.
+
+> Built for the Fireworks Ultra-fast Buildathon (Dec 2026, Indie track) with Fireworks Nexus.
+
+## Quick start
+
+```bash
+npm install
+npm test                                  # solver, agent, bench, real-incident tests
+npm run dev -w @acdc/web                  # dashboard at http://localhost:5173 (landing at #/, twin at #/app)
+FIREWORKS_API_KEY=... npm start -w @acdc/server   # live race on :8787 (falls back to a clearly-labeled mock without it)
+```
+
+Benchmark: `npm run run:mock -w @acdc/bench` (free, deterministic) or `npm run run:live -w @acdc/bench` (calls Fireworks; `BENCH_LIMIT=30` runs an evenly spaced subset), then `npm run report -w @acdc/bench -- results/<file>.json`.
+
+## Repo map
+
+| Path | What |
+|---|---|
+| `packages/sim` | thermal + airflow solver, actions, fast-forward, score |
+| `packages/agent` | Fireworks client, models, personas, prompts, race orchestration |
+| `apps/server` | Express API: `/api/race` (SSE), `/api/weather` |
+| `apps/web` | React + three.js twin, builder, proof screens |
+| `bench` | frozen held-out scenarios, arms B0–B3, metrics, McNemar + bootstrap |
+| `scenarios/real` | cited real-incident reconstructions |
+| `docs/media` | README banner, screenshots, demo GIF |
+
+## Honest caveats
+
+- **Where we don't win (yet):** the fully-safe rate ties the playbook at 29.3%. Many held-out scenarios (e.g. total chiller-plant loss at 140 kW/rack) have no fully safe answer at all — AC/DC's edge is in losing far less compute when every option hurts. B3 is also ~2 s slower than the playbook to its first safe plan, and the full race takes 19.7 s (median).
+- **Lane failures:** 699 of 3,184 live lanes failed (22%): 221 schema rejections, 180 HTTP 429 rate limits, 147 truncated at the 1,024-token output cap, and the rest other errors. Failed lanes count as failures, not exclusions; the race tolerates them because any surviving safe plan wins. Token cost is marked incomplete in the report for the same reason.
+- **Metric limits:** `migrate_jobs` has no GPU-minute cost or transfer delay in the current metric, and the paper-playbook baseline (B1) uses blanket power caps.
+- **The solver is not CFD-certified.** It is a screening model, fast enough to check 16 plans in seconds, which full CFD is not. Known limitations: [`packages/sim/REVIEW.md`](packages/sim/REVIEW.md).
+- Incident facility layouts are not public and are labeled as assumed; dates, failures and weather are sourced.
+- Every present-tense number in this README comes from files in `bench/` or `packages/sim` tests. Roadmap items are future work. AC/DC never acts on its own — a human approves every plan.
+
+## License
+
+No license file has been added yet; all rights reserved until one is chosen.

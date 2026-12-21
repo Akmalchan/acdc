@@ -1,0 +1,1095 @@
+{
+  "id": "azure-sydney-2023",
+  "title": "Azure · Sydney 2023",
+  "subtitle": "Power sag tripped chillers; standby failed to recover cooling",
+  "layout": {
+    "name": "Azure Australia East · Sydney (assumed hall)",
+    "room": {
+      "width": 24,
+      "height": 5,
+      "depth": 18
+    },
+    "cellSize": 0.5,
+    "ambientC": 22,
+    "outdoorTempC": 15.8,
+    "racks": [
+      {
+        "id": "R1-01",
+        "pos": [
+          8.2,
+          0,
+          6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "critical"
+      },
+      {
+        "id": "R1-02",
+        "pos": [
+          9.2,
+          0,
+          6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R1-03",
+        "pos": [
+          10.2,
+          0,
+          6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R1-04",
+        "pos": [
+          11.2,
+          0,
+          6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "batch"
+      },
+      {
+        "id": "R1-05",
+        "pos": [
+          12.2,
+          0,
+          6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R1-06",
+        "pos": [
+          13.2,
+          0,
+          6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "critical"
+      },
+      {
+        "id": "R1-07",
+        "pos": [
+          14.2,
+          0,
+          6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "batch"
+      },
+      {
+        "id": "R1-08",
+        "pos": [
+          15.2,
+          0,
+          6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R2-01",
+        "pos": [
+          8.2,
+          0,
+          8.4
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "critical"
+      },
+      {
+        "id": "R2-02",
+        "pos": [
+          9.2,
+          0,
+          8.4
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R2-03",
+        "pos": [
+          10.2,
+          0,
+          8.4
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R2-04",
+        "pos": [
+          11.2,
+          0,
+          8.4
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "batch"
+      },
+      {
+        "id": "R2-05",
+        "pos": [
+          12.2,
+          0,
+          8.4
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R2-06",
+        "pos": [
+          13.2,
+          0,
+          8.4
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "critical"
+      },
+      {
+        "id": "R2-07",
+        "pos": [
+          14.2,
+          0,
+          8.4
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "batch"
+      },
+      {
+        "id": "R2-08",
+        "pos": [
+          15.2,
+          0,
+          8.4
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R3-01",
+        "pos": [
+          8.2,
+          0,
+          9.6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "critical"
+      },
+      {
+        "id": "R3-02",
+        "pos": [
+          9.2,
+          0,
+          9.6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R3-03",
+        "pos": [
+          10.2,
+          0,
+          9.6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R3-04",
+        "pos": [
+          11.2,
+          0,
+          9.6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "batch"
+      },
+      {
+        "id": "R3-05",
+        "pos": [
+          12.2,
+          0,
+          9.6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R3-06",
+        "pos": [
+          13.2,
+          0,
+          9.6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "critical"
+      },
+      {
+        "id": "R3-07",
+        "pos": [
+          14.2,
+          0,
+          9.6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "batch"
+      },
+      {
+        "id": "R3-08",
+        "pos": [
+          15.2,
+          0,
+          9.6
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "+z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R4-01",
+        "pos": [
+          8.2,
+          0,
+          12
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "critical"
+      },
+      {
+        "id": "R4-02",
+        "pos": [
+          9.2,
+          0,
+          12
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R4-03",
+        "pos": [
+          10.2,
+          0,
+          12
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R4-04",
+        "pos": [
+          11.2,
+          0,
+          12
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "batch"
+      },
+      {
+        "id": "R4-05",
+        "pos": [
+          12.2,
+          0,
+          12
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      },
+      {
+        "id": "R4-06",
+        "pos": [
+          13.2,
+          0,
+          12
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "critical"
+      },
+      {
+        "id": "R4-07",
+        "pos": [
+          14.2,
+          0,
+          12
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "batch"
+      },
+      {
+        "id": "R4-08",
+        "pos": [
+          15.2,
+          0,
+          12
+        ],
+        "size": [
+          0.6,
+          2.2,
+          1.2
+        ],
+        "facing": "-z",
+        "kw": 40,
+        "utilization": 0.65,
+        "liquidFraction": 0,
+        "airflow": 1.66,
+        "gpus": 32,
+        "preset": "h100_air",
+        "priority": "training"
+      }
+    ],
+    "airUnits": [
+      {
+        "id": "CRAH-01",
+        "pos": [
+          3,
+          0,
+          1.2
+        ],
+        "size": [
+          1.6,
+          2.8,
+          1.1
+        ],
+        "facing": "+z",
+        "airflow": 10,
+        "capacityKw": 300,
+        "supplySetpointC": 16
+      },
+      {
+        "id": "CRAH-02",
+        "pos": [
+          3,
+          0,
+          15.7
+        ],
+        "size": [
+          1.6,
+          2.8,
+          1.1
+        ],
+        "facing": "-z",
+        "airflow": 10,
+        "capacityKw": 300,
+        "supplySetpointC": 16
+      },
+      {
+        "id": "CRAH-03",
+        "pos": [
+          8.64,
+          0,
+          1.2
+        ],
+        "size": [
+          1.6,
+          2.8,
+          1.1
+        ],
+        "facing": "+z",
+        "airflow": 10,
+        "capacityKw": 300,
+        "supplySetpointC": 16
+      },
+      {
+        "id": "CRAH-04",
+        "pos": [
+          8.64,
+          0,
+          15.7
+        ],
+        "size": [
+          1.6,
+          2.8,
+          1.1
+        ],
+        "facing": "-z",
+        "airflow": 10,
+        "capacityKw": 300,
+        "supplySetpointC": 16
+      },
+      {
+        "id": "CRAH-05",
+        "pos": [
+          15.36,
+          0,
+          1.2
+        ],
+        "size": [
+          1.6,
+          2.8,
+          1.1
+        ],
+        "facing": "+z",
+        "airflow": 10,
+        "capacityKw": 300,
+        "supplySetpointC": 16
+      },
+      {
+        "id": "CRAH-06",
+        "pos": [
+          15.36,
+          0,
+          15.7
+        ],
+        "size": [
+          1.6,
+          2.8,
+          1.1
+        ],
+        "facing": "-z",
+        "airflow": 10,
+        "capacityKw": 300,
+        "supplySetpointC": 16
+      },
+      {
+        "id": "CRAH-07",
+        "pos": [
+          19.4,
+          0,
+          1.2
+        ],
+        "size": [
+          1.6,
+          2.8,
+          1.1
+        ],
+        "facing": "+z",
+        "airflow": 10,
+        "capacityKw": 300,
+        "supplySetpointC": 16
+      },
+      {
+        "id": "CRAH-08",
+        "pos": [
+          19.4,
+          0,
+          15.7
+        ],
+        "size": [
+          1.6,
+          2.8,
+          1.1
+        ],
+        "facing": "-z",
+        "airflow": 10,
+        "capacityKw": 300,
+        "supplySetpointC": 16
+      }
+    ],
+    "vents": [
+      {
+        "id": "TILE-1-1",
+        "kind": "supply",
+        "pos": [
+          8.2,
+          0,
+          7.62
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.6
+        ],
+        "airflow": 0.35
+      },
+      {
+        "id": "TILE-1-3",
+        "kind": "supply",
+        "pos": [
+          10.2,
+          0,
+          7.62
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.6
+        ],
+        "airflow": 0.35
+      },
+      {
+        "id": "TILE-1-5",
+        "kind": "supply",
+        "pos": [
+          12.2,
+          0,
+          7.62
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.6
+        ],
+        "airflow": 0.35
+      },
+      {
+        "id": "TILE-1-7",
+        "kind": "supply",
+        "pos": [
+          14.2,
+          0,
+          7.62
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.6
+        ],
+        "airflow": 0.35
+      },
+      {
+        "id": "TILE-3-1",
+        "kind": "supply",
+        "pos": [
+          8.2,
+          0,
+          11.219999999999999
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.6
+        ],
+        "airflow": 0.35
+      },
+      {
+        "id": "TILE-3-3",
+        "kind": "supply",
+        "pos": [
+          10.2,
+          0,
+          11.219999999999999
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.6
+        ],
+        "airflow": 0.35
+      },
+      {
+        "id": "TILE-3-5",
+        "kind": "supply",
+        "pos": [
+          12.2,
+          0,
+          11.219999999999999
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.6
+        ],
+        "airflow": 0.35
+      },
+      {
+        "id": "TILE-3-7",
+        "kind": "supply",
+        "pos": [
+          14.2,
+          0,
+          11.219999999999999
+        ],
+        "size": [
+          0.6,
+          0.12,
+          0.6
+        ],
+        "airflow": 0.35
+      }
+    ],
+    "containment": [],
+    "cduLoops": [],
+    "chillers": [
+      {
+        "id": "CH-01",
+        "capacityKw": 650,
+        "status": "running"
+      },
+      {
+        "id": "CH-02",
+        "capacityKw": 650,
+        "status": "running"
+      },
+      {
+        "id": "CH-03",
+        "capacityKw": 650,
+        "status": "running"
+      },
+      {
+        "id": "CH-04",
+        "capacityKw": 650,
+        "status": "standby"
+      }
+    ],
+    "economizer": {
+      "enabled": false,
+      "thresholdC": 10
+    }
+  },
+  "incident": {
+    "kind": "chiller_failures",
+    "label": "Utility voltage sag faults running chillers; one standby starts",
+    "failedChillerIds": [
+      "CH-01",
+      "CH-02",
+      "CH-03"
+    ],
+    "startedChillerIds": [
+      "CH-04"
+    ],
+    "horizonMinutes": 30
+  },
+  "timeline": [
+    {
+      "time": "2023-08-30",
+      "event": "A utility voltage sag in Australia East faults the running chillers in one data hall of one Availability Zone.",
+      "source": 1
+    },
+    {
+      "time": "2023-08-30",
+      "event": "In the affected halls the plant had seven chillers (five running, two standby, N+2); the five running chillers fault and only one of the two standby units works.",
+      "source": 1
+    },
+    {
+      "time": "2023-08-30",
+      "event": "Automatic restart fails because the pumps did not get the run signal from the chillers.",
+      "source": 1
+    },
+    {
+      "time": "2023-08-30",
+      "event": "Manual restart is blocked because the chilled water loop temperature exceeds the threshold; documented emergency procedures are unsuccessful.",
+      "source": 1
+    },
+    {
+      "time": "2023-08-30",
+      "event": "With temperatures climbing and thermal warnings from infrastructure, Microsoft shuts down servers; the shutdown brings the loop temperature back under threshold and cooling is restored.",
+      "source": 1
+    },
+    {
+      "time": "2023-09-01",
+      "event": "Microsoft's preliminary review cites night staffing (three on site, temporarily raised to seven) and slow emergency procedures as contributors.",
+      "source": 1
+    },
+    {
+      "time": "2023-09-04",
+      "event": "Reported impact lasts more than 24 hours for some services; storage tenants and a ring hosting over 250,000 SQL databases are affected, and some hardware is damaged by data hall temperatures.",
+      "source": 1
+    }
+  ],
+  "weather": {
+    "place": "Sydney, Australia (grid point 33.85 S, 151.20 E)",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "date": "2023-08-30",
+    "timezone": "Australia/Sydney",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-33.8688&longitude=151.2093&start_date=2023-08-30&end_date=2023-08-30&hourly=temperature_2m&timezone=auto",
+    "hourlyC": [
+      13.1,
+      13.3,
+      10.3,
+      9.2,
+      9.2,
+      8.9,
+      8.3,
+      7.8,
+      9.3,
+      12.6,
+      17,
+      20.5,
+      23.2,
+      24.6,
+      24.7,
+      20.3,
+      19.3,
+      20.2,
+      19.6,
+      17.1,
+      15.7,
+      15.8,
+      14.9,
+      14
+    ],
+    "selectedHour": 21,
+    "selectedNote": "The public summaries do not state a clock time; 21:00 local (15.8 °C) is an assumed evening hour consistent with the reported night-time staffing shortfall."
+  },
+  "assumed": [
+    "Hall layout, rack count, rack power, CRAH count and chiller capacities are assumed; facility layouts are not public.",
+    "The real plant had seven chillers (five running, two standby) across the affected halls; this single-hall model uses three running plus one standby (650 kW each), of which the three running fail and the standby starts.",
+    "Time of day is assumed (21:00 local, 15.8 °C); the public summaries read do not give a clock time for the voltage sag.",
+    "Racks are modeled as H100-class air-cooled (40 kW at 65 % utilization, 832 kW IT total); the real equipment mix is not public."
+  ],
+  "sources": [
+    {
+      "title": "Microsoft had three staff at Australian data centre campus when Azure went out",
+      "publisher": "iTnews",
+      "date": "2023-09-04",
+      "url": "https://www.itnews.com.au/news/microsoft-had-three-staff-at-australian-data-centre-campus-when-azure-went-out-599849"
+    },
+    {
+      "title": "Microsoft blames Aussie data center outage on staff strength, failed automation",
+      "publisher": "Network World",
+      "date": "2023-09-04",
+      "url": "https://www.networkworld.com/article/957256/microsoft-blames-aussie-data-center-outage-on-staff-strength-failed-automation.html"
+    },
+    {
+      "title": "Azure status history — Australia East, 30 August 2023 (trackingId VVTQ-J98)",
+      "publisher": "Microsoft Azure",
+      "url": "https://azure.status.microsoft/en-us/status/history/?trackingId=VVTQ-J98",
+      "note": "Official status history entry; the quoted facts come from the iTnews and Network World summaries of the preliminary post-incident review."
+    },
+    {
+      "title": "Open-Meteo historical weather archive (ERA5) — Sydney, 2023-08-30",
+      "publisher": "Open-Meteo",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-33.8688&longitude=151.2093&start_date=2023-08-30&end_date=2023-08-30&hourly=temperature_2m&timezone=auto"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "acdc",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AC/DC — AC for your DC. 16 open models race rescue plans, a thermal solver checks them, a human approves.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "bench"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit && npm run typecheck -w @acdc/web",
+    "sim": "npm test -w @acdc/sim",
+    "stress": "npm run stress -w @acdc/bench --"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

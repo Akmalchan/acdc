@@ -1,0 +1,7 @@
+# Frozen benchmark split — generated before the first benchmark test run.
+Generator seed: acdc-step5-scenarios-v1
+Held-out file: scenarios/held-out.json
+Held-out scenarios: 150
+SHA-256: 7745e497cce6c6cf72383b8939c5fd42b81797227d843da065ebb0bed5425712
+Frozen at: 2026-12-21T01:19:40.444Z
+Do not edit or regenerate the held-out file. Prompt tuning is restricted to scenarios/dev.json.
