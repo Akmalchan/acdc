@@ -28,13 +28,22 @@ import {
   type Room,
 } from '@acdc/sim';
 import { createMockClient, parsePlan, validatePlanForState, PlanValidationError } from '@acdc/agent';
-import { buildLayout, freshBuilderState, perimeterUnitsFor } from '../../apps/web/src/lib/layout';
 import { LayoutSchema } from '../../apps/server/src/validation';
 import { seededRandom } from './random';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const BENCH = resolve(HERE, '..');
 const RACE_PORT = 8799;
+
+// The UI's own hall builder (apps/web/src/lib/layout.ts). Loaded by a non-literal
+// path so `tsc` for the node workspaces does not type-check DOM-only web files.
+interface WebBuilderState { name: string; rows: number; racksPerRow: number; width: number; depth: number; units: unknown[] }
+const WEB_LAYOUT_MODULE: string = '../../apps/web/src/lib/layout.ts';
+const { buildLayout, freshBuilderState, perimeterUnitsFor } = (await import(WEB_LAYOUT_MODULE)) as {
+  buildLayout(state: WebBuilderState): Layout;
+  freshBuilderState(): WebBuilderState;
+  perimeterUnitsFor(width: number, depth: number): unknown[];
+};
 
 // ---------------------------------------------------------------------------
 // Layouts
@@ -490,7 +499,7 @@ function fuzz(count: number, seed: number): FuzzResult {
     const nUnits = Math.floor(rnd() * 4);
     const airUnits = Array.from({ length: nUnits }, (_, k) => ({
       id: `U-${k}`,
-      pos: [num(0.5, Number(W) - 2.5, 0.01), 0, k % 2 === 0 ? 0.2 : Number(D) - 1.2],
+      pos: [num(0.5, Number(W) - 2.5, 0.01), 0, k % 2 === 0 ? 1.0 : Number(D) - 2.0],
       size: [1.8, 2.0, 0.9],
       facing: k % 2 === 0 ? '+z' : '-z',
       fanPercent: num(0, 150),
@@ -639,7 +648,7 @@ function md(results: Record<string, any>, cmd: string): string {
     L.push('');
     L.push(`${r.concurrent} concurrent races on the default hall with CH-01 failed. Each race = ${r.lanesPerRace.join('/')} lanes, each lane verified by a 30-minute solver run.`);
     L.push('');
-    L.push(`- Completed: **${r.completed}/${r.concurrent}**, errors: ${r.errors.length}`);
+    L.push(`- Completed: **${r.completed}/${r.concurrent}**, errors: ${r.errors.length}${r.errors.length ? ` (${[...new Set(r.errors)].join('; ')})` : ''}`);
     L.push(`- Time to winner: p50 **${r.winnerMs.p50} ms**, p95 **${r.winnerMs.p95} ms** (min ${r.winnerMs.min}, max ${r.winnerMs.max})`);
     L.push(`- Wall time for all ${r.concurrent}: ${r.wallMs} ms; safe winners: ${r.safeWinners}/${r.completed}`);
     L.push('');

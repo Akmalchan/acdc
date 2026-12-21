@@ -107,7 +107,24 @@ flowchart LR
 
 Results below are from `npm run stress`.
 
-> TODO: stress-test numbers go here.
+Measured offline (no LLM calls) on an Apple M4 (10 cores, 16 GB), Node 25.9 — `npm run stress`, full report in [bench/STRESS.md](bench/STRESS.md).
+
+| Test | Result |
+|---|---|
+| Unit + physics tests | **74 / 74 passing** (12 files) |
+| Solver, default 72-rack hall (15,840 voxels) | **3,035 steps/s** · 19.8 ms per simulated minute |
+| Solver, 288-rack hall (26,400 voxels) | 1,441 steps/s · 41.6 ms per simulated minute |
+| Solver, 576-rack hall (49,280 voxels) | 1,136 steps/s · 52.8 ms per simulated minute |
+| Solver, 0.25 m cells (126,720 voxels) | 249 steps/s · 241 ms per simulated minute |
+| Plan verification (30-min fast-forward) | 1.45 plans/s single thread · **4.95 plans/s on 10 worker threads** |
+| Worst case: everything fails at once | first rack trip in 0.28 min, peak inlet 51.4 °C, solver stays finite |
+| Worst case: all chillers fail | first trip in 0.43 min, 72/72 racks trip with no plan |
+| Fuzz: 200 random layouts + plans | 155 rejected by validators, 44 simulated, 0 non-finite results, **1 crash** (below) |
+| 20 concurrent mock races | 19/20 completed, all 19 winners safe; p50 179 s, p95 222 s |
+
+**What the stress test broke (being fixed next):**
+- The airflow solver throws if every CRAH fan is at 0 % while floor tiles still supply air (no return path) — `packages/sim/src/airflow.ts:77`. This caused the one fuzz crash.
+- Plan verification runs on the server's single Node thread (`packages/agent/src/race.ts:132`), so 20 simultaneous races queue up (one got HTTP 408). Moving verification to the worker pool above is the fix.
 
 ## Under the hood
 

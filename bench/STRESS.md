@@ -1,23 +1,23 @@
 # AC/DC stress test
 
-Run: 2026-12-21T04:10:46.734Z · Apple M4 (10 logical cores) · 16 GB RAM · darwin arm64 · Node v25.9.0
+Run: 2026-12-21T04:11:57.193Z · Apple M4 (10 logical cores) · 16 GB RAM · darwin arm64 · Node v25.9.0
 
 Offline only: the solver is called directly, races use the built-in mock planner. Zero LLM/API calls.
 
 ```
-npm run stress -- --quick --no-race
+npm run stress
 ```
 
-Raw numbers: `bench/results/stress-2026-12-21T04-10-46-734Z.json`
+Raw numbers: `bench/results/stress-2026-12-21T04-11-57-193Z.json`
 
 ## Solver throughput (dt = 1 s)
 
 | Hall | Racks | Room (m) | Cell (m) | Voxels | Air voxels | Steps/s | ms per sim-minute | × real time |
 |---|---:|---|---:|---:|---:|---:|---:|---:|
-| default hall (UI) | 72 | 22×5×18 | 0.5 | 15840 | 14512 | 2489.7 | 24.1 | 2490× |
-| default hall @0.25 m cells | 72 | 22×5×18 | 0.25 | 126720 | 117044 | 250.7 | 239.3 | 251× |
-| 288-rack hall | 288 | 22×5×30 | 0.5 | 26400 | 22188 | 1008.8 | 59.5 | 1009× |
-| 576-rack hall | 576 | 22×5×56 | 0.5 | 49280 | 41512 | 767.5 | 78.2 | 767× |
+| default hall (UI) | 72 | 22×5×18 | 0.5 | 15840 | 14512 | 3035.6 | 19.8 | 3036× |
+| default hall @0.25 m cells | 72 | 22×5×18 | 0.25 | 126720 | 117044 | 248.9 | 241.1 | 249× |
+| 288-rack hall | 288 | 22×5×30 | 0.5 | 26400 | 22188 | 1441.5 | 41.6 | 1442× |
+| 576-rack hall | 576 | 22×5×56 | 0.5 | 49280 | 41512 | 1136.3 | 52.8 | 1136× |
 
 ## Worst cases (default hall, 30 simulated minutes, no rescue plan)
 
@@ -35,15 +35,26 @@ Energy residual = |Δ stored heat (air + coolant) − (heat added − heat remov
 
 ## Plan verification (the race's own `fastForward`, 30-minute horizon)
 
-Layout: default hall, 1 chiller failed (72 racks, 15840 voxels). 8 random candidate plans.
+Layout: default hall, 1 chiller failed (72 racks, 15840 voxels). 32 random candidate plans.
 
-- Single thread: **1.67 plans/s** (599.2 ms per 30-minute check)
-- 10 worker_threads: **5.72 plans/s** (3.43× vs single, wall time includes worker startup)
+- Single thread: **1.45 plans/s** (690.4 ms per 30-minute check)
+- 10 worker_threads: **4.95 plans/s** (3.41× vs single, wall time includes worker startup)
 
-## Fuzz (50 random layouts + plans, incl. NaN/Infinity/out-of-range/unknown IDs/truncated JSON)
+## Mock race over SSE (`POST /api/race`, mock planner, one Node process)
+
+20 concurrent races on the default hall with CH-01 failed. Each race = 16 lanes, each lane verified by a 30-minute solver run.
+
+- Completed: **19/20**, errors: 1 (Error: HTTP 408: )
+- Time to winner: p50 **178838 ms**, p95 **222046 ms** (min 94905, max 222046)
+- Wall time for all 20: 222066 ms; safe winners: 19/19
+
+## Fuzz (200 random layouts + plans, incl. NaN/Infinity/out-of-range/unknown IDs/truncated JSON)
 
 | Layout rejected (schema) | Layout rejected (createRoom) | Plan rejected (validator) | Simulated | Crashes | Non-finite outcomes |
 |---:|---:|---:|---:|---:|---:|
-| 24 | 10 | 12 | 4 | **0** | **0** |
+| 47 | 10 | 98 | 44 | **1** | **0** |
 
 Simulated plans run a 10-minute fastForward. Layouts go through the server's `LayoutSchema`, plans through `parsePlan` + `validatePlanForState` — the same path as a live race.
+
+Crash samples:
+- `solver #188: Error: airflow: supply flow requires at least one return grille or air-unit return :: {"rationale":"Fuzz plan.","actions":[{"type":"economizer","on":false}]}`
