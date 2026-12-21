@@ -17,6 +17,10 @@
 
 ### **When a data center's cooling fails, you have minutes. AC/DC finds a physics-verified rescue plan in 2.2 seconds on average — before anyone touches a fan.**
 
+| **−45%** | **−49%** | **2.2 s** | **150** | **74 / 74** | **3,035** |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| GPU-minutes lost vs expert playbook | GPU-minutes lost vs one frontier model | mean time to first physics-safe plan | frozen held-out incidents, live on Fireworks | tests passing | solver steps/s (72-rack hall) |
+
 </div>
 
 > **TL;DR for reviewers**
@@ -84,6 +88,8 @@
 | Solver speed, worst cases, fuzz | [`bench/STRESS.md`](bench/STRESS.md) — `npm run stress` |
 | 74 tests passing | `npx vitest run` |
 | Solver limitations, self-review | [`packages/sim/REVIEW.md`](packages/sim/REVIEW.md) |
+| 7,490,524 provider tokens in the B3 live arm | [`bench/REPORT.md`](bench/REPORT.md) (Provider token usage), raw per-lane JSON |
+| Components, race lifecycle, safety model | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
 
 ## The problem
 
@@ -98,6 +104,22 @@ Cooling is the single point of failure of the AI era. These are real incidents:
 AI racks went from ~10 kW to **~130–140 kW** (GB300 NVL72-class). When cooling dies, inlet temperatures blow past ASHRAE limits in minutes. Operators are left guessing between dozens of knobs — fan speeds, setpoints, backup chillers, economizers, coolant flow, power caps, workload migration, load shedding — under time pressure. Guess wrong and you trip the very racks you were trying to save.
 
 **AC/DC replaces guessing with a race and a proof.** The AI never touches hardware: **AI proposes, physics disposes, a human decides.**
+
+## Who uses this
+
+| Who | Why they care |
+|---|---|
+| **Colocation operators** | One chiller trip can breach SLAs for every tenant in the hall. AC/DC turns the trip into a ranked, verified plan in seconds. |
+| **Hyperscale AI halls** | 130–140 kW liquid-cooled racks leave the least margin. Every GPU-minute saved is training time not lost. |
+| **NOC on-call engineers** | At 3 a.m. they get 16 vetted options with a 30-minute forecast each, not a blinking alarm and a PDF runbook. |
+| **Insurers and SLA owners** | GPU-minutes lost per failure is a number you can price, track and compare hall to hall. |
+
+### A day in the life: chiller CH-01 trips
+
+- **T+0 s** — CH-01 trips. Inlet temperatures start climbing; in our worst cases, racks trip within **0.28–0.53 minutes** with no response ([`bench/STRESS.md`](bench/STRESS.md)).
+- **T+2.2 s** — The first physics-safe plan is on screen (mean in the live benchmark), with its 30-minute forecast.
+- **T+19.7 s** (median) — All 16 lanes are in and ranked. The on-call engineer compares the winner against runners-up, each already simulated.
+- **Approve** — One click applies the plan. The twin shows the hall cooling in real time.
 
 ## How it works
 
@@ -136,6 +158,19 @@ flowchart LR
 - **17% fewer tripped racks than the playbook** (497 vs 600); 39% fewer than doing nothing (497 vs 815).
 - **vs doing nothing:** +10.7 pp safe rate, exact McNemar **p = 3.05 × 10⁻⁵** (16 / 0 discordant pairs).
 - **Speed:** first physics-safe plan in **2.2 s** (mean, live run); the full 16-lane race completes in **19.7 s** (median).
+
+### Baseline and next ablations
+
+We state the baseline plainly so the result can be judged on its merits:
+
+- **B1 is a conservative blanket-cap playbook:** restore backups, maximize cooling, power-cap the hottest racks. It is deterministic and fast, which is exactly what a real on-call runbook looks like.
+- **`migrate_jobs` currently has no GPU-minute cost or transfer delay** in the metric, so plans that migrate work are scored as if migration is free.
+- **Next benchmark arms (the planned ablation), on the same frozen 150:**
+  - **Playbook variants** — targeted caps, migration-first and staged-shed runbooks, so B3 is measured against the strongest deterministic playbook, not one.
+  - **Simulator selection on one model** — one model, 16 samples, same physics referee — to separate the value of model diversity from the value of physics selection.
+  - **Priced migration** — a GPU-minute cost and delay for `migrate_jobs`, then re-score every arm.
+
+These arms will reuse the existing harness, statistics and raw-JSON format in [`bench/`](bench).
 
 ## Stress tests
 
@@ -203,6 +238,18 @@ The goal: **no AI cluster ever goes dark because of heat again.**
 
 ## Built with Fireworks
 
+### Why Fireworks
+
+**AC/DC only works if inference is fast enough to beat the heat.** In our worst cases the first rack trips **0.28–0.53 minutes** after cooling fails ([`bench/STRESS.md`](bench/STRESS.md)). A plan that arrives in minutes is a post-mortem. On Fireworks, the first physics-safe plan arrives in **2.2 s** (mean, 150 held-out incidents).
+
+| What we use | How |
+|---|---|
+| **16 parallel calls per incident** | 4 models × 4 personas fired concurrently ([`race.ts`](packages/agent/src/race.ts)); lanes stream to the operator as they land |
+| **Structured output** | Every call uses `response_format: json_schema` with the `rescue_plan` schema ([`client.ts`](packages/agent/src/client.ts), [`schema.ts`](packages/agent/src/schema.ts)) — typed plans, not prose |
+| **Nexus Pass + Nexus aliases** | `glm-latest`, `glm-fast-latest`, `kimi-k3p1-pro-ultrafast`, `minimax-m4`, verified with live structured-output calls ([`models.ts`](packages/agent/src/models.ts)) |
+| **Model diversity** | Four open models from three families (GLM, Kimi, MiniMax), so one model's blind spot never decides the outcome |
+| **Provider token accounting** | Per-lane provider usage in the raw benchmark JSON: **7,490,524 tokens** in the B3 live arm across 150 incidents ([`bench/REPORT.md`](bench/REPORT.md)) |
+
 - At runtime, **every rescue plan comes from open models served by Fireworks** ([`packages/agent/src/models.ts`](packages/agent/src/models.ts)): `glm-latest` (GLM Latest), `kimi-k3p1-pro-ultrafast` (Kimi K3.1 Pro Ultra-fast, Preview), `glm-fast-latest` (GLM Fast Latest) and `minimax-m4` (MiniMax M4). **Ultra-fast inference is the product** — 16 parallel open-model lanes are what let a physics-safe plan surface in 2.2 s on average.
 - The race runs on a **Fireworks Nexus Pass via Nexus model aliases**, and the project was built with Claude Code on Fireworks Nexus.
 - Runtime calls use the Nexus Pass API key, which Fireworks staff confirmed is allowed during the buildathon. The key is loaded into memory by a helper and never written to disk or git.
@@ -232,6 +279,8 @@ Benchmark: `npm run run:mock -w @acdc/bench` (free, deterministic) or `npm run r
 | `bench` | frozen held-out scenarios, arms B0–B3, metrics, McNemar + bootstrap |
 | `scenarios/real` | cited real-incident reconstructions |
 | `docs/media` | README banner, screenshots, demo GIF |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | components, data flow, race lifecycle, solver numerics, safety model, failure handling |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | setup and contribution rules |
 
 ## Honest caveats
 
