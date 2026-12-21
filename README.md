@@ -13,6 +13,8 @@
 ![WebGL2](https://img.shields.io/badge/WebGL2-990000?style=for-the-badge&logo=webgl&logoColor=white)
 ![Human in the loop](https://img.shields.io/badge/human-in_the_loop-28c840?style=for-the-badge)
 
+**[▶ Live demo: acdc-gamma.vercel.app](https://acdc-gamma.vercel.app)** · runs the full twin in your browser (mock race stream; the live Fireworks race runs on the local server)
+
 ### **When a data center's cooling fails, you have minutes. AC/DC finds a physics-verified rescue plan in 2.2 seconds on average — before anyone touches a fan.**
 
 </div>
